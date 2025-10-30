@@ -1,0 +1,47 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+data = {
+    'states': ['Tamil Nadu', 'Kerala', 'Delhi', 'Maharashtra', 'Karnataka'],
+    'Cases': [32000000, 45000000, 67000000, 12000000, 29000000]
+}
+df = pd.DataFrame(data)
+
+# Bright colors for consistency
+colors = ['red', 'gold', 'limegreen', 'blue', 'purple']
+
+# Vertical Bar Chart
+plt.bar(df['states'], df['Cases'], color=colors)
+plt.ylabel("COVID-19 Cases")
+plt.title("COVID-19 Cases by States", fontweight='bold')
+plt.tight_layout()
+plt.show()
+
+# Horizontal Bar Chart
+plt.barh(df['states'], df['Cases'], color=colors)
+plt.xlabel("COVID-19 Cases")
+plt.title("COVID-19 Cases by States (Horizontal)", fontweight='bold')
+plt.tight_layout()
+plt.show()
+
+# Pie Chart
+plt.pie(df['Cases'], labels=df['states'], autopct='%1.1f%%', colors=colors)
+plt.title('COVID-19 Cases', fontweight='bold')
+plt.show()
+
+# Histogram to show distribution of case numbers
+plt.hist(df['Cases'], bins=5, color='skyblue', edgecolor='black')
+plt.xlabel("COVID-19 Cases")
+plt.ylabel("Frequency")
+plt.title("Distribution of COVID-19 Cases Across States", fontweight='bold')
+plt.tight_layout()
+plt.show()
+
+# Heatmap: show percentage share of cases by state
+df_heatmap = df.set_index('states')
+df_percent = df_heatmap.divide(df_heatmap.sum()) * 100
+
+sns.heatmap(df_percent, annot=True, cmap="BuGn", fmt=".1f")
+plt.title("COVID-19 Cases by States (%)", fontweight='bold')
+plt.show()
